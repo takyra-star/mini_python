@@ -52,6 +52,7 @@ def main():
 
         elif choice == 5:
             diff_dice = []
+            total = 0
             num = int(input("How many dice do you want to roll?: "))
             print ("1. 6 sided die")
             print ("2. 10 sided die")
@@ -63,13 +64,16 @@ def main():
                 if die == 1:
                    d6 = random.randint(1,6)
                    print (f"D6 rolled a {d6}")
+                   total += d6
                 elif die == 2:
                     d10 = random.randint(1,10)
                     print (f"D10 rolled a {d10}")
+                    total += d10
                 elif die == 3:
                     d20 = random.randint(1,20)
+                    total += d20
                     print (f"D20 rolled a {d20}")
-                
+            print (f"Total: {total}")
                     
             
         elif choice == 6:
