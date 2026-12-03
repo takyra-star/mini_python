@@ -9,7 +9,8 @@ def main():
         print ("1. 6 sided die")
         print ("2. 10 sided die")
         print ("3. 20 sided die")
-        print ("4. Exit")
+        print ("4. roll multiple dice")
+        print ("5. Exit")
         choice = int(input("Enter selection: "))
         if choice == 1:
             d6 = random.randint(1,6)
@@ -21,6 +22,26 @@ def main():
             d20 = random.randint(1,20)
             print (f"D20 rolled a {d20}")
         elif choice == 4:
+            num = int(input("How many dice do you want to roll?"))
+            print ("1. 6 sided die")
+            print ("2. 10 sided die")
+            print ("3. 20 sided die")
+            die = int(input("Which dice would you like to roll?"))
+            if die == 1:
+                for i in range(num):
+                    d6 = random.randint(1,6)
+                    print (f"D6 rolled a {d6}")
+            elif die == 2:
+                for i in range(num):
+                    d10 = random.randint(1,10)
+                    print (f"D10 rolled a {d10}")
+            elif die == 3:
+                for i in range(num):
+                    d20 = random.randint(1,20)
+                    print (f"D20 rolled a {d20}")
+                    
+            
+        elif choice == 5:
             print ("goodbye")
             break
         else:
