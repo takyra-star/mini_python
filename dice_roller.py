@@ -59,6 +59,10 @@ def main():
             print ("3. 20 sided die")
             for i in range(num):
                 die = int(input("Which dice would you like to roll?: "))
+                while die < 1 or die > 3:
+                    print ("invalid entry")
+                    die = int(input("Which dice would you like to roll?: "))
+
                 diff_dice.append(die)
             for die in diff_dice:
                 if die == 1:
@@ -73,7 +77,9 @@ def main():
                     d20 = random.randint(1,20)
                     total += d20
                     print (f"D20 rolled a {d20}")
+                
             print (f"Total: {total}")
+            
                     
             
         elif choice == 6:
