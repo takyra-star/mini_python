@@ -9,8 +9,9 @@ def main():
         print ("1. 6 sided die")
         print ("2. 10 sided die")
         print ("3. 20 sided die")
-        print ("4. roll multiple dice")
-        print ("5. Exit")
+        print ("4. roll multiple of the same dice")
+        print ("5. roll multiple of different dice")
+        print ("6. Exit")
         choice = int(input("Enter selection: "))
         if choice == 1:
             d6 = random.randint(1,6)
@@ -22,11 +23,11 @@ def main():
             d20 = random.randint(1,20)
             print (f"D20 rolled a {d20}")
         elif choice == 4:
-            num = int(input("How many dice do you want to roll?"))
+            num = int(input("How many dice do you want to roll?: "))
             print ("1. 6 sided die")
             print ("2. 10 sided die")
             print ("3. 20 sided die")
-            die = int(input("Which dice would you like to roll?"))
+            die = int(input("Which dice would you like to roll?: "))
             if die == 1:
                 for i in range(num):
                     d6 = random.randint(1,6)
@@ -39,9 +40,30 @@ def main():
                 for i in range(num):
                     d20 = random.randint(1,20)
                     print (f"D20 rolled a {d20}")
+
+        elif choice == 5:
+            diff_dice = []
+            num = int(input("How many dice do you want to roll?: "))
+            print ("1. 6 sided die")
+            print ("2. 10 sided die")
+            print ("3. 20 sided die")
+            for i in range(num):
+                die = int(input("Which dice would you like to roll?: "))
+                diff_dice.append(die)
+            for die in diff_dice:
+                if die == 1:
+                   d6 = random.randint(1,6)
+                   print (f"D6 rolled a {d6}")
+                elif die == 2:
+                    d10 = random.randint(1,10)
+                    print (f"D10 rolled a {d10}")
+                elif die == 3:
+                    d20 = random.randint(1,20)
+                    print (f"D20 rolled a {d20}")
+                
                     
             
-        elif choice == 5:
+        elif choice == 6:
             print ("goodbye")
             break
         else:
